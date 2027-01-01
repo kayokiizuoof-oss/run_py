@@ -1,0 +1,523 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <meta name="theme-color" content="#10080d" />  
+  <title>run.py — Learn Python in Hinglish</title>    <style>  
+    :root {  
+      color-scheme: dark;  
+      --bg: #0d080b;  
+      --panel: #1b1017;  
+      --panel-light: #29131e;  
+      --crimson: #d42c50;  
+      --gold: #e8c477;  
+      --silver: #c6bdc4;  
+      --white: #fff8fa;  
+      --muted: #b9aab2;  
+      --border: rgba(232, 196, 119, 0.2);  
+    }  
+  
+    * { box-sizing: border-box; }  
+  
+    html { scroll-behavior: smooth; }  
+  
+    body {  
+      margin: 0;  
+      font-family: system-ui, -apple-system, sans-serif;  
+      color: var(--white);  
+      background:  
+        radial-gradient(circle at 85% 5%, #5b1029 0%, transparent 30%),  
+        radial-gradient(circle at 5% 45%, #32101e 0%, transparent 30%),  
+        var(--bg);  
+      line-height: 1.6;  
+    }  
+  
+    button, textarea { font: inherit; }  
+  
+    button:focus-visible, a:focus-visible, textarea:focus-visible {  
+      outline: 2px solid var(--gold);  
+      outline-offset: 3px;  
+    }  
+  
+    .container {  
+      width: min(1120px, 92%);  
+      margin: auto;  
+    }  
+  
+    header {  
+      border-bottom: 1px solid var(--border);  
+      background: rgba(13, 8, 11, 0.88);  
+    }  
+  
+    .nav {  
+      min-height: 70px;  
+      display: flex;  
+      align-items: center;  
+      justify-content: space-between;  
+      gap: 12px;  
+    }  
+  
+    .logo {  
+      font-size: 1.45rem;  
+      font-weight: 900;  
+      letter-spacing: -1px;  
+      color: var(--white);  
+      text-decoration: none;  
+    }  
+  
+    .logo span { color: var(--gold); }  
+  
+    .nav a:not(.logo) {  
+      color: var(--silver);  
+      text-decoration: none;  
+      font-size: 0.9rem;  
+    }  
+  
+    .hero {  
+      padding: 64px 0 38px;  
+      text-align: center;  
+    }  
+  
+    .badge {  
+      display: inline-block;  
+      padding: 6px 13px;  
+      border: 1px solid var(--border);  
+      border-radius: 99px;  
+      color: var(--gold);  
+      background: rgba(232, 196, 119, 0.06);  
+      font-size: 0.78rem;  
+      letter-spacing: 0.08em;  
+      text-transform: uppercase;  
+    }  
+  
+    h1 {  
+      font-size: clamp(2.6rem, 9vw, 5rem);  
+      line-height: 1.05;  
+      letter-spacing: -0.055em;  
+      margin: 20px 0;  
+    }  
+  
+    h1 span {  
+      color: var(--gold);  
+    }  
+  
+    .hero p {  
+      max-width: 620px;  
+      color: var(--muted);  
+      margin: 0 auto 26px;  
+    }  
+  
+    .button {  
+      display: inline-block;  
+      border: 0;  
+      border-radius: 12px;  
+      padding: 12px 19px;  
+      font-weight: 750;  
+      text-decoration: none;  
+      cursor: pointer;  
+      transition: transform 0.15s, filter 0.15s;  
+    }  
+  
+    .button:hover { filter: brightness(1.1); }  
+    .button:active { transform: translateY(2px); }  
+    .button:disabled { opacity: 0.6; cursor: wait; }  
+  
+    .primary {  
+      background: linear-gradient(135deg, #e33f61, #a91d40);  
+      color: white;  
+      box-shadow: 0 6px 0 #6e1028, 0 12px 24px #0007;  
+    }  
+  
+    .secondary {  
+      background: #34202a;  
+      color: var(--white);  
+      border: 1px solid var(--border);  
+    }  
+  
+    .layout {  
+      display: grid;  
+      grid-template-columns: 300px 1fr;  
+      gap: 20px;  
+      align-items: start;  
+      padding-bottom: 50px;  
+    }  
+  
+    .card {  
+      background: linear-gradient(145deg, #27141e, #160e13);  
+      border: 1px solid var(--border);  
+      border-radius: 20px;  
+      padding: 20px;  
+      box-shadow: 0 15px 35px #0006, inset 0 1px #ffffff0d;  
+    }  
+  
+    h2, h3 { line-height: 1.25; }  
+    h2 { margin-top: 0; }  
+  
+    .small {  
+      color: var(--muted);  
+      font-size: 0.88rem;  
+    }  
+  
+    .progress-track {  
+      height: 8px;  
+      background: #11090d;  
+      border-radius: 99px;  
+      overflow: hidden;  
+      margin: 10px 0;  
+    }  
+  
+    .progress-fill {  
+      height: 100%;  
+      width: 0;  
+      background: linear-gradient(90deg, var(--crimson), var(--gold));  
+      transition: width 0.25s;  
+    }  
+  
+    .lesson-list {  
+      display: grid;  
+      gap: 8px;  
+      margin-top: 18px;  
+    }  
+  
+    .lesson-button {  
+      width: 100%;  
+      text-align: left;  
+      padding: 12px;  
+      border-radius: 11px;  
+      border: 1px solid transparent;  
+      color: var(--silver);  
+      background: #ffffff08;  
+      cursor: pointer;  
+    }  
+  
+    .lesson-button.active {  
+      border-color: var(--gold);  
+      color: var(--white);  
+      background: #e8c47714;  
+    }  
+  
+    .lesson-button:hover { background: #ffffff12; }  
+  
+    .content-stack {  
+      display: grid;  
+      gap: 20px;  
+    }  
+  
+    .eyebrow {  
+      color: var(--gold);  
+      font-size: 0.78rem;  
+      font-weight: 800;  
+      letter-spacing: 0.1em;  
+      text-transform: uppercase;  
+    }  
+  
+    .lesson-text {  
+      color: #e2d7dc;  
+      white-space: pre-line;  
+    }  
+  
+    .practice {  
+      padding: 14px;  
+      border-left: 3px solid var(--gold);  
+      background: #e8c4770d;  
+      border-radius: 4px 10px 10px 4px;  
+      margin: 18px 0;  
+    }  
+  
+    .editor-top {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      gap: 10px;  
+      flex-wrap: wrap;  
+    }  
+  
+    textarea {  
+      width: 100%;  
+      min-height: 210px;  
+      resize: vertical;  
+      padding: 16px;  
+      border: 1px solid #6f394b;  
+      border-radius: 12px;  
+      background: #0c090c;  
+      color: #f7e9ef;  
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;  
+      font-size: 16px;  
+      line-height: 1.55;  
+      tab-size: 4;  
+    }  
+  
+    .actions {  
+      display: flex;  
+      flex-wrap: wrap;  
+      gap: 10px;  
+      margin: 14px 0;  
+    }  
+  
+    pre {  
+      min-height: 70px;  
+      max-height: 280px;  
+      overflow: auto;  
+      padding: 14px;  
+      border-radius: 12px;  
+      background: #090709;  
+      border: 1px solid #ffffff12;  
+      color: #e8c477;  
+      white-space: pre-wrap;  
+      overflow-wrap: anywhere;  
+    }  
+  
+    footer {  
+      padding: 24px 0 35px;  
+      text-align: center;  
+      color: var(--muted);  
+      border-top: 1px solid var(--border);  
+      font-size: 0.85rem;  
+    }  
+  
+    @media (max-width: 700px) {  
+      .hero { padding-top: 45px; }  
+      .layout { grid-template-columns: 1fr; }  
+      .card { padding: 17px; }  
+    }  
+  
+    @media (prefers-reduced-motion: reduce) {  
+      * { scroll-behavior: auto !important; transition: none !important; }  
+    }  
+  </style>  </head>  <body>  
+  <header>  
+    <div class="container nav">  
+      <a class="logo" href="#">run<span>.py</span></a>  
+      <a href="#learn">Start learning ↓</a>  
+    </div>  
+  </header>    <main class="container">  
+    <section class="hero">  
+      <span class="badge">Learn · Practice · Create</span>  
+      <h1>Python seekho.<br><span>Apne style mein.</span></h1>  
+      <p>  
+        Simple Hinglish lessons, hands-on practice aur ek Python playground —  
+        sab ek hi jagah.  
+      </p>  
+      <a class="button primary" href="#learn">Let's start →</a>  
+    </section>  <div class="layout" id="learn">  
+  <aside class="card">  
+    <span class="eyebrow">Your journey</span>  
+    <h2>Python Basics</h2>  
+    <p class="small" id="progressText">0 of 3 lessons completed</p>  
+    <div class="progress-track" aria-hidden="true">  
+      <div class="progress-fill" id="progressFill"></div>  
+    </div>  
+    <nav class="lesson-list" id="lessonList" aria-label="Lessons"></nav>  
+  </aside>  
+
+  <div class="content-stack">  
+    <section class="card">  
+      <span class="eyebrow" id="lessonNumber"></span>  
+      <h2 id="lessonTitle"></h2>  
+      <div class="lesson-text" id="lessonText"></div>  
+
+      <div class="practice">  
+        <strong>✦ Practice challenge</strong>  
+        <div id="challenge"></div>  
+      </div>  
+
+      <button class="button secondary" id="completeButton">  
+        Mark as completed ✓  
+      </button>  
+    </section>  
+
+    <section class="card">  
+      <div class="editor-top">  
+        <div>  
+          <span class="eyebrow">Your playground</span>  
+          <h2>Python Editor</h2>  
+        </div>  
+        <span class="small" id="status">Python not loaded yet</span>  
+      </div>  
+
+      <label class="small" for="code">Write your Python code:</label>  
+      <textarea id="code" spellcheck="false" autocapitalize="off"  
+        autocomplete="off" autocorrect="off"></textarea>  
+
+      <div class="actions">  
+        <button class="button primary" id="runButton">▶ Run code</button>  
+        <button class="button secondary" id="resetButton">Reset example</button>  
+      </div>  
+
+      <strong>Output</strong>  
+      <pre id="output" aria-live="polite">Your output will appear here.</pre>  
+      <p class="small">  
+        First run may take time and needs internet. Avoid infinite loops:  
+        they can make the page unresponsive.  
+      </p>  
+    </section>  
+  </div>  
+</div>
+
+  </main>    <footer>  
+    Made for curious minds ✦ run.py  
+  </footer>    <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>    <script>  
+    const lessons = [  
+      {  
+        title: "Hello, Python!",  
+        text: `Python ek programming language hai. Iska use karke hum computer ko instructions dete hain.  
+  
+print() ek function hai jo output dikhata hai. Brackets ke andar jo text quotes mein likhte hain, woh screen par print hota hai.  
+  
+Example: print("Hello!")`,  
+        challenge: "Apna naam print karo, phir ek doosri line mein apna favourite colour print karo.",  
+        code: `print("Hello, world!")  
+print("I am learning Python!")`  
+      },  
+      {  
+        title: "Variables",  
+        text: `Variable ek naam hai jisse hum kisi value ko refer karte hain. Jaise name = "Riya" mein name ek variable hai.  
+  
+= assignment operator hai: ye right side ki value ko left side ke naam se bind karta hai.  
+  
+Text ko quotes mein likhte hain; numbers ko quotes ke bina likh sakte hain.`,  
+        challenge: "Apne naam aur age ke variables banao, phir dono ko print karo.",  
+        code: `name = "Riya"  
+age = 18  
+  
+print("Name:", name)  
+print("Age:", age)`  
+      },  
+      {  
+        title: "Numbers & Maths",  
+        text: `Python numbers ke saath calculations kar sakta hai.  
+  
++ addition, - subtraction, * multiplication aur / division ke liye use hota hai.  
+  
+** power ke liye aur % remainder nikalne ke liye use hota hai.`,  
+        challenge: "Do numbers ke variables banao. Unka sum, product aur remainder print karo.",  
+        code: `a = 10  
+b = 3  
+  
+print("Sum:", a + b)  
+print("Product:", a * b)  
+print("Remainder:", a % b)`  
+      }  
+    ];  
+  
+    const storageKey = "runpy-progress-v1";  
+    let completed = [];  
+  
+    try {  
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");  
+      if (Array.isArray(saved)) completed = saved;  
+    } catch (_) {  
+      completed = [];  
+    }  
+  
+    let current = 0;  
+    let python = null;  
+    let loadingPromise = null;  
+  
+    const lessonList = document.getElementById("lessonList");  
+    const code = document.getElementById("code");  
+    const output = document.getElementById("output");  
+    const status = document.getElementById("status");  
+    const runButton = document.getElementById("runButton");  
+  
+    function render() {  
+      const lesson = lessons[current];  
+      document.getElementById("lessonNumber").textContent =  
+        `Lesson ${current + 1} / ${lessons.length}`;  
+      document.getElementById("lessonTitle").textContent = lesson.title;  
+      document.getElementById("lessonText").textContent = lesson.text;  
+      document.getElementById("challenge").textContent = lesson.challenge;  
+      document.getElementById("completeButton").textContent =  
+        completed.includes(current) ? "Completed ✓" : "Mark as completed ✓";  
+  
+      const count = lessons.filter((_, i) => completed.includes(i)).length;  
+      document.getElementById("progressText").textContent =  
+        `${count} of ${lessons.length} lessons completed`;  
+      document.getElementById("progressFill").style.width =  
+        `${count / lessons.length * 100}%`;  
+  
+      lessonList.replaceChildren();  
+      lessons.forEach((item, i) => {  
+        const button = document.createElement("button");  
+        button.className = "lesson-button" + (i === current ? " active" : "");  
+        button.textContent =  
+          `${completed.includes(i) ? "✓" : String(i + 1).padStart(2, "0")}  ${item.title}`;  
+        button.addEventListener("click", () => {  
+          if (i !== current && code.value !== lessons[current].code) {  
+            if (!confirm("Changing lessons will replace your editor code. Continue?")) return;  
+          }  
+          current = i;  
+          code.value = lessons[current].code;  
+          output.textContent = "Your output will appear here.";  
+          render();  
+        });  
+        lessonList.appendChild(button);  
+      });  
+    }  
+  
+    document.getElementById("completeButton").addEventListener("click", () => {  
+      if (!completed.includes(current)) completed.push(current);  
+      try {  
+        localStorage.setItem(storageKey, JSON.stringify(completed));  
+      } catch (_) {  
+        alert("Progress could not be saved in this browser.");  
+      }  
+      render();  
+    });  
+  
+    document.getElementById("resetButton").addEventListener("click", () => {  
+      if (confirm("Replace your code with this lesson's example?")) {  
+        code.value = lessons[current].code;  
+      }  
+    });  
+  
+    async function getPython() {  
+      if (python) return python;  
+      if (!loadingPromise) {  
+        loadingPromise = (async () => {  
+          if (typeof loadPyodide !== "function") {  
+            throw new Error("Python engine could not load. Check your internet and refresh.");  
+          }  
+          status.textContent = "Loading Python… first time may take a while";  
+          const engine = await loadPyodide({  
+            indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"  
+          });  
+          engine.setStdout({  
+            batched: text => { output.textContent += text + "\n"; }  
+          });  
+          engine.setStderr({  
+            batched: text => { output.textContent += text + "\n"; }  
+          });  
+          return engine;  
+        })();  
+      }  
+      try {  
+        python = await loadingPromise;  
+        return python;  
+      } catch (error) {  
+        loadingPromise = null;  
+        throw error;  
+      }  
+    }  
+  
+    runButton.addEventListener("click", async () => {  
+      runButton.disabled = true;  
+      output.textContent = "";  
+      try {  
+        const engine = await getPython();  
+        status.textContent = "Running…";  
+        await engine.runPythonAsync(code.value);  
+        if (!output.textContent) output.textContent = "(Program finished with no output.)";  
+        status.textContent = "Ready";  
+      } catch (error) {  
+        output.textContent += String(error);  
+        status.textContent = python ? "Ready" : "Python could not load";  
+      } finally {  
+        runButton.disabled = false;  
+      }  
+    });  
+  
+    code.value = lessons[0].code;  
+    render();  
+  </script>  </body>  
+</html>
